@@ -1,0 +1,56 @@
+<h1>高雄市區天氣預報</h1>
+
+<!-- 城市按鈕區 -->
+<div class="button-container">
+  <button
+    *ngFor="let item of cityList"
+    class="city-btn"
+    [class.active]="currentCity === item.LocationName"
+    (click)="clickCity(item.LocationName)">
+    {{ item.LocationName }}
+  </button>
+</div>
+
+<!-- 氣象項目按鈕區 -->
+<div class="button-conform">
+  <button
+    *ngFor="let item of weatherEl"
+    class="weather-btn"
+    [class.active]="weatherclick === item.ElementName"
+    (click)="clickW(item.ElementName)">
+    {{ item.ElementName }}
+  </button>
+</div>
+
+<!-- 查詢按鈕 -->
+<div class="search-container">
+  <button class="search-btn" (click)="search()">查詢</button>
+</div>
+
+<!-- ========== 查詢結果 ========== -->
+<div class="result-section" *ngIf="showResult">
+
+  <!-- 結果 -->
+  <div class="selection-summary">
+    <h3>您選擇的地區是：{{ currentCity }}</h3>
+    <h3>天氣預報綜合描述為：{{ weatherclick }}</h3>
+  </div>
+
+  <!-- 查詢結果顯示區 -->
+  <div class="result-display">
+     <h2>{{ currentCity }} - {{ weatherclick }}</h2>
+     <!-- 顯示所有時段的資料 -->
+    <div class="time-list">
+      <div class="time-item" *ngFor="let timeData of timeDataList; let i = index">
+        <!-- 傳入完整 timeData 物件 -->
+        <div class="time-label">
+          {{ formatDateTime(timeData) }}
+        </div>
+        <div class="time-value">
+          {{ getValue(timeData) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

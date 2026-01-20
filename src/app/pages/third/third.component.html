@@ -1,0 +1,8 @@
+<h3>等級: {{ lev }}</h3>
+<button (click)="upLev()">升級</button>
+<h3>攻擊力: {{ atk }}</h3>
+<h3>防禦力: {{ def }}</h3>
+<input type="number"[(ngModel)]="inputData">
+<button>修改等級</button>
+<br>
+<button (click)="reset()">重製</button>
